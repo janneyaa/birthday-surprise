@@ -25,3 +25,7 @@
 
 > 愿你新的一岁平安健康，<br>
 > 每天都有好心情，幸运常伴～
+
+## 项目复盘
+
+[Case Study 01｜从想法到上线：Vibe Coding 项目复盘与设计稿迭代](docs/case-study.md)
