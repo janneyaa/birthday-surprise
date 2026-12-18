@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+.netlify/
+node_modules/
+__pycache__/
+*.log
+*.zip
+*.pem
+*.key
+/dist/
+/previews/
+/design_reference/
+/CODEX_PROMPT.md
+/START_HERE.md
+/tools/compare.cjs
