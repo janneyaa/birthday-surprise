@@ -1,0 +1,209 @@
+:root {
+  --scale: 1;
+  --ink: #df5044;
+  --pen: #b23c34;
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  font-family: Birthday, Extended, "Kaiti SC", KaiTi, sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: #d8edf7 url('./art/paper.webp') center / 465px auto;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--top) + 22px) 0 calc(var(--bottom) + 22px);
+  display: grid;
+  place-items: center;
+}
+button {
+  background: transparent;
+  color: var(--pen);
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {outline: 2px dashed currentColor; outline-offset: 2px;}
+#music {
+  position: fixed;
+  top: calc(var(--top) + 6px);
+  right: max(calc(50% - 264px), env(safe-area-inset-right, 0px) + 8px);
+  z-index: 5;
+  min-width: 64px;
+  height: 44px;
+  font-size: calc(16px * var(--scale));
+}
+#card {
+  width: min(100%, 530px, max(320px, 66vh));
+  container-type: inline-size;
+
+  position: relative;
+}
+.scene { position: relative; aspect-ratio: 1086 / 1448; }
+.layer, #sky, #gift, #cake, h1, #tag, #hint {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#sky, #gift, #cake { inset: 0; }
+.layer { display: block; }
+[data-scene="gift"] #cake, [data-scene="cake"] #gift {opacity: 0;}
+h1, #hint, #tag {
+  text-align: center;
+  white-space: pre;
+  font-weight: 400;
+  line-height: 1.23;
+  width: 100%;
+}
+h1 {
+  top: 11.9%;
+  font-size: calc(8.1cqw * var(--scale));
+  line-height: 9.9cqw;
+}
+[data-scene="cake"] h1 {top: 10.9%; font-size: calc(8.6cqw * var(--scale));}
+#tag {
+  width: 9%;
+  top: 61.55%;
+  left: 58.85%;
+  transform: rotate(-17deg);
+  font-size: max(11px, calc(3.55cqw * var(--scale)));
+  line-height: 3.9cqw;
+  color: #d64136;
+}
+#hint {
+  top: 85.2%;
+  color: #cd453c;
+  font-size: calc(5.32cqw * var(--scale));
+  line-height: 7.5cqw;
+}
+[data-scene="cake"] #hint {top: 89.4%;}
+.scene { --air: clamp(0px, 17vh - 23cqw, 14cqw); }
+h1,.marksL,.marksR,.raysL,.raysR,.starTop {translate: 0 calc(-1 * var(--air));}
+.starLeft,.starSide {translate: 0 calc(-0.5 * var(--air));}
+#hint,.dashL,.dashR,.wave {translate: 0 var(--air);}
+#cake .raysL { margin-left: -5%; }
+.raysR { margin-left: 3%; }
+#sky .snow:nth-child(2), #sky .snow:nth-child(3) {translate: 0 calc(-1 * var(--air));}
+#action { position:absolute; touch-action:none; border-radius:15%; }
+[data-state="wrapped"] #action { left:29%; top:36%; width:40%; height:42%; }
+[data-state="ribbon-loose"] #action { left:24%; top:43%; width:59%; height:36%; }
+[data-state="cake-lit"] #action { left:33%; top:31%; width:29%; height:23%; touch-action:manipulation; }
+/* Make the handwritten line tappable, including its crayon underline. */
+#hint {
+  left:25%; width:50%;
+  min-height:44px;
+  padding-block:calc(22px - 3.75cqw);
+  margin-top:calc(3.75cqw - 22px);
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.ready #hint {pointer-events:auto;}
+#card:not(.ready) :is(#hint,.wave,.dashL,.dashR) {visibility:hidden;}
+#cake .dashL {margin-left:-3%;}
+#cake .dashR {margin-left:3%;}
+#cake .wave {scale:1.18 1;}
+.cue {translate:none; rotate:76deg; visibility:hidden;}
+.lidCue {rotate:94deg;}
+.ready[data-state="wrapped"] .bowCue,
+.ready[data-state="ribbon-loose"] .lidCue {visibility:visible;}
+#card.dragging .cue {visibility:hidden;}
+.ready:not(.simple) :is(.cue,.shine2,.shine3) {
+  animation:point var(--cue) ease-in-out infinite;
+}
+@keyframes point {
+  0%, 60%, 100% {transform:scale(1);opacity:1;}
+  75% {transform:scale(.87);opacity:.62;}
+  88% {transform:scale(1.09);opacity:1;}
+}
+#gift {transition:opacity var(--lift) ease-in;}
+[data-scene="cake"] #cake {transition:opacity var(--reveal) ease-out calc(var(--lift)*.65);}
+.snow {animation:drift var(--drift) ease-in-out infinite alternate;}
+@keyframes drift {from {transform:translate(-20%,-105%);} to {transform:translate(30%,180%);}}
+.lid,.paperBox,.loose {opacity:0;transition:opacity var(--untie), transform var(--untie) ease-out;}
+.lid {transform-origin:80% 80%; transform:translateY(var(--lifted,0%));}
+.loose {transform:translate(45%,-180%) scale(.58);}
+.parcel,#tag {transition:opacity var(--untie),transform var(--untie);}
+[data-state="wrapped"] .parcel, [data-state="wrapped"] #tag {opacity:calc(1 - var(--unwind,0));}
+[data-state="wrapped"] #tag {transform:rotate(-17deg);}
+[data-state="wrapped"] :is(.lid,.paperBox) {opacity:var(--unwind,0);}
+[data-state="wrapped"] .loose {opacity:var(--unwind,0);transform:translate(calc(34% + var(--pull,0px)),calc(-175% + var(--tug,0px)));}
+#card:not([data-state="wrapped"]) :is(.parcel,#tag) {opacity:0;}
+#card:not([data-state="wrapped"]) :is(.lid,.loose,.paperBox) {opacity:1;}
+#card:not([data-state="wrapped"]) .loose {transform:none;}
+.scrap,.strip,.chip {opacity:0;transition:opacity 180ms,transform 180ms;}
+#card.dragging #gift * {transition:none;}
+[data-scene="cake"] :is(.lid,.paperBox) {transition:transform var(--lift) ease-in-out;}
+[data-scene="cake"] .lid {transform:translate(1%,-20%) rotate(7deg);}
+/* Complementary masks keep the paper edge registered until it is pulled. */
+.paperBox.left {
+  clip-path:polygon(0 0,50.5% 0,48.5% 22%,52.5% 35%,47.5% 61%,50.5% 71%,47.5% 100%,0 100%);
+  transform:translateX(calc(-1 * var(--tear,0%)));
+}
+.paperBox.right {
+  clip-path:polygon(50% 0,48% 22%,52% 35%,47% 61%,50% 71%,47% 100%,100% 100%,100% 0);
+  transform:translateX(var(--tear,0%));
+}
+[data-scene="cake"] .paperBox.left {transform:translate(-17%,10%) rotate(-9deg);}
+[data-scene="cake"] .paperBox.right {transform:translate(17%,10%) rotate(9deg);}
+[data-scene="cake"] :is(.scrap,.strip,.chip) {animation:peel var(--lift) ease-out both;}
+.scrap {--direction:-138%;}
+.strip {--direction:-16%;}
+.chip {--direction:155%;}
+@keyframes peel {
+  0% {opacity:0;}
+  22% {opacity:1;}
+  100% {opacity:0;transform:translate(var(--direction),110%) rotate(18deg);}
+}
+[data-scene="cake"] :is(.dessert,.light2,.light3,.shine2,.shine3) {translate:0 0;transition:translate var(--reveal) ease-out calc(var(--lift)*.65);}
+[data-scene="gift"] :is(.dessert,.light2,.light3,.shine2,.shine3) {translate:0 2.5cqw;}
+.light2,.light3 {transform-origin:50% 95%;animation:flicker var(--flicker) ease-in-out alternate infinite;}
+.light2 {animation-delay:-1.4s;}
+@keyframes flicker {from {transform:rotate(-4deg) scaleY(.95);} to {transform:rotate(5deg) scaleY(1.03);}}
+.smoke2,.smoke3,.gold {opacity:0;}
+[data-state="cake-out"] :is(.shine2,.shine3,.light2,.light3,.wave,.dashL,.dashR) {opacity:0;transition:opacity 165ms;}
+[data-state="cake-out"] :is(.smoke2,.smoke3) {animation:smoke var(--smoke) ease-out both;}
+[data-state="cake-out"] .gold {animation:twinkle var(--smoke) ease-out both;}
+@keyframes smoke {
+  0% {opacity:0;transform:translateY(32%);}
+  30% {opacity:.84;}
+  100% {opacity:0;transform:translateY(-40%);}
+}
+@keyframes twinkle {
+  0%,100% {opacity:0;transform:scale(.65);}
+  32% {opacity:1;transform:scale(1);}
+}
+#wish {
+  position:absolute;
+  margin:0;
+  left:7%; width:86%;
+  top:calc(89% + var(--air)*.38);
+  padding:0 0 calc(var(--bottom) + 24px);
+  color:#a13530;
+  text-align:center;
+  font-size:max(16px, calc(clamp(17px,5.1cqw,24px) * var(--scale)));
+  line-height:1.62;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  opacity:0;
+  transition:opacity var(--appear);
+  outline:none;
+  scroll-margin-top:50px;
+}
+#wish:empty {display:none;}
+#wish.visible {opacity:1;}
+/* Netlify's fixed badge occupies the bottom 64px on the published site. */
+body:has(#nl-badge-frame) #wish {padding-bottom:calc(var(--bottom) + 76px);}
+@media (max-height: 610px) {
+  body:has(#nl-badge-frame) {padding-bottom:calc(var(--bottom) + 62px);}
+}
+#card.simple :is(.snow,.light2,.light3) {animation:none;}
+@media (prefers-reduced-motion: reduce) {
+  #card *, #card #cake {animation:none;transition:none;}
+}

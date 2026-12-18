@@ -1,0 +1,390 @@
+{
+  "note": "First-pass cropped generated assets; states are separate raster images, not perfectly registered animation frames. Use reference images as visual targets.",
+  "assets": [
+    {
+      "file": "decor/snowflake_small.png",
+      "width": 53,
+      "height": 47,
+      "source_rect": [
+        221,
+        195,
+        273,
+        245
+      ]
+    },
+    {
+      "file": "decor/snowflake_large.png",
+      "width": 50,
+      "height": 51,
+      "source_rect": [
+        303,
+        182,
+        358,
+        233
+      ]
+    },
+    {
+      "file": "decor/snow_dot.png",
+      "width": 30,
+      "height": 30,
+      "source_rect": [
+        280,
+        239,
+        299,
+        257
+      ]
+    },
+    {
+      "file": "decor/star_red.png",
+      "width": 66,
+      "height": 65,
+      "source_rect": [
+        228,
+        266,
+        291,
+        327
+      ]
+    },
+    {
+      "file": "decor/star_gold.png",
+      "width": 65,
+      "height": 64,
+      "source_rect": [
+        305,
+        262,
+        360,
+        318
+      ]
+    },
+    {
+      "file": "decor/snow_ground.png",
+      "width": 255,
+      "height": 42,
+      "source_rect": [
+        122,
+        342,
+        374,
+        378
+      ]
+    },
+    {
+      "file": "decor/christmas_tree.png",
+      "width": 166,
+      "height": 241,
+      "source_rect": [
+        423,
+        155,
+        579,
+        380
+      ]
+    },
+    {
+      "file": "decor/mini_gift.png",
+      "width": 130,
+      "height": 130,
+      "source_rect": [
+        634,
+        236,
+        766,
+        358
+      ]
+    },
+    {
+      "file": "cat/sitting_eyes_open.png",
+      "width": 165,
+      "height": 207,
+      "source_rect": [
+        840,
+        171,
+        1001,
+        370
+      ]
+    },
+    {
+      "file": "cat/sitting_happy.png",
+      "width": 160,
+      "height": 194,
+      "source_rect": [
+        1011,
+        181,
+        1160,
+        371
+      ]
+    },
+    {
+      "file": "cat/peeking.png",
+      "width": 168,
+      "height": 157,
+      "source_rect": [
+        1171,
+        194,
+        1326,
+        345
+      ]
+    },
+    {
+      "file": "cat/peeking_happy.png",
+      "width": 190,
+      "height": 173,
+      "source_rect": [
+        1332,
+        174,
+        1515,
+        344
+      ]
+    },
+    {
+      "file": "gift/box_wrapped.png",
+      "width": 205,
+      "height": 212,
+      "source_rect": [
+        49,
+        456,
+        247,
+        666
+      ]
+    },
+    {
+      "file": "gift/box_ribbon_loose.png",
+      "width": 270,
+      "height": 210,
+      "source_rect": [
+        270,
+        456,
+        529,
+        664
+      ]
+    },
+    {
+      "file": "gift/box_lid_open.png",
+      "width": 199,
+      "height": 213,
+      "source_rect": [
+        550,
+        461,
+        736,
+        663
+      ]
+    },
+    {
+      "file": "gift/box_open_paper.png",
+      "width": 280,
+      "height": 184,
+      "source_rect": [
+        745,
+        488,
+        1016,
+        667
+      ]
+    },
+    {
+      "file": "gift/bow.png",
+      "width": 142,
+      "height": 118,
+      "source_rect": [
+        1061,
+        468,
+        1191,
+        570
+      ]
+    },
+    {
+      "file": "gift/ribbon_loose.png",
+      "width": 240,
+      "height": 80,
+      "source_rect": [
+        1251,
+        475,
+        1485,
+        551
+      ]
+    },
+    {
+      "file": "gift/ribbon_fragment.png",
+      "width": 84,
+      "height": 61,
+      "source_rect": [
+        1083,
+        604,
+        1166,
+        653
+      ]
+    },
+    {
+      "file": "gift/paper_fragment_large.png",
+      "width": 145,
+      "height": 100,
+      "source_rect": [
+        1274,
+        574,
+        1405,
+        668
+      ]
+    },
+    {
+      "file": "gift/paper_fragment_small_1.png",
+      "width": 88,
+      "height": 72,
+      "source_rect": [
+        1420,
+        559,
+        1502,
+        618
+      ]
+    },
+    {
+      "file": "gift/paper_fragment_small_2.png",
+      "width": 77,
+      "height": 51,
+      "source_rect": [
+        1408,
+        633,
+        1477,
+        677
+      ]
+    },
+    {
+      "file": "cake/cake_plain.png",
+      "width": 226,
+      "height": 181,
+      "source_rect": [
+        35,
+        817,
+        253,
+        995
+      ]
+    },
+    {
+      "file": "cake/cake_lit.png",
+      "width": 244,
+      "height": 253,
+      "source_rect": [
+        276,
+        747,
+        510,
+        995
+      ]
+    },
+    {
+      "file": "cake/cake_out.png",
+      "width": 248,
+      "height": 262,
+      "source_rect": [
+        529,
+        741,
+        769,
+        995
+      ]
+    },
+    {
+      "file": "cake/candle_3.png",
+      "width": 76,
+      "height": 102,
+      "source_rect": [
+        811,
+        819,
+        879,
+        919
+      ]
+    },
+    {
+      "file": "cake/candle_2.png",
+      "width": 71,
+      "height": 102,
+      "source_rect": [
+        883,
+        819,
+        949,
+        919
+      ]
+    },
+    {
+      "file": "cake/flame_1.png",
+      "width": 45,
+      "height": 61,
+      "source_rect": [
+        976,
+        855,
+        1009,
+        907
+      ]
+    },
+    {
+      "file": "cake/flame_2.png",
+      "width": 43,
+      "height": 61,
+      "source_rect": [
+        1017,
+        855,
+        1054,
+        907
+      ]
+    },
+    {
+      "file": "cake/smoke_1.png",
+      "width": 41,
+      "height": 88,
+      "source_rect": [
+        1068,
+        804,
+        1102,
+        903
+      ]
+    },
+    {
+      "file": "cake/smoke_2.png",
+      "width": 64,
+      "height": 98,
+      "source_rect": [
+        1110,
+        829,
+        1158,
+        922
+      ]
+    },
+    {
+      "file": "decor/rays.png",
+      "width": 75,
+      "height": 49,
+      "source_rect": [
+        1210,
+        780,
+        1282,
+        831
+      ]
+    },
+    {
+      "file": "decor/wavy_line.png",
+      "width": 121,
+      "height": 31,
+      "source_rect": [
+        1298,
+        798,
+        1412,
+        829
+      ]
+    },
+    {
+      "file": "decor/star_outline.png",
+      "width": 71,
+      "height": 70,
+      "source_rect": [
+        1433,
+        768,
+        1495,
+        839
+      ]
+    },
+    {
+      "file": "decor/tag.png",
+      "width": 227,
+      "height": 153,
+      "source_rect": [
+        1226,
+        851,
+        1455,
+        999
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./page.css">
+  <title></title>
+</head>
+<body>
+  <button id="music" type="button" aria-pressed="true"></button>
+  <main id="card" data-scene="gift" data-state="wrapped">
+    <div class="scene">
+      <div id="sky" aria-hidden="true"></div>
+      <div id="gift" aria-hidden="true"></div>
+      <div id="cake" aria-hidden="true"></div>
+      <button id="action" type="button" aria-describedby="hint"></button>
+      <p id="wish" role="status" aria-live="polite" tabindex="-1"></p>
+      <h1 aria-live="polite"></h1>
+      <label id="hint" for="action" aria-live="polite"></label>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
